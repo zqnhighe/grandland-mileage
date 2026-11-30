@@ -1,17 +1,165 @@
 <!doctype html>
 <html lang="en-GB">
-<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JC0eOg03+ICRb+O3OjMGtUQCT/bfmULKHsYDI0ppVfI='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090c10"><meta name="description" content="Your Grandland PCP mileage, at a glance."><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Grandland"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Grandland | Mileage cockpit</title>
-<link rel="stylesheet" href="styles.css?v=8b995b793c8b63e8" integrity="sha256-i5lbeTyLY+ip+MiiFcJG1h1rWsCkQhKwUT5SDoViGqo="></head>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zkGpVWrZ+cwIeKkQnwvGDznQYSvuDQPwrLxRDvU4Z1U='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="Your Grandland PCP mileage, at a glance.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grandland">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Grandland | Mileage cockpit</title>
+<link rel="stylesheet" href="styles.css?v=382804682b499da5" integrity="sha256-OCgEaCtJnaXbIRogXgfU2SZEb0AKD8WACjTZpAjz7Mw=">
+</head>
 <body>
-<header><div class="brand">GRANDLAND<small>VAUXHALL / 2025</small></div><div class="top-right"><span class="live">MILEAGE COCKPIT</span><button id="pure" aria-pressed="false">Pure mode</button></div></header>
-<main><div class="intro"><div><h1>Your miles. In perspective.</h1><p>A clear view of your PCP journey.</p></div><p id="todayLabel"></p></div>
-<section class="cockpit" aria-label="Mileage instrument display"><div class="instrument-top"><span class="eyebrow">PCP · AGREEMENT MONITOR</span><span class="tag" id="phase">ACTIVE</span><span class="eyebrow">10,000 MI / YEAR</span></div>
-<div class="instruments"><div><div class="eyebrow">Allowance to date</div><div class="side-value"><span id="earned">0</span> <small>mi</small></div><p class="hint">Of your 40,000 mile allowance</p><div class="rail"><i id="progress"></i></div><p class="hint mt-10" id="percent"></p></div>
-<div class="target"><div class="eyebrow" id="targetLabel">Today's target odometer</div><div class="odometer" id="target">10,994</div><div class="unit">MILES</div><div class="target-date" id="targetNote">Your steady-pace mileage benchmark</div><svg class="road" viewBox="0 0 180 65" aria-hidden="true"><path d="M25 65 68 0M155 65 112 0" stroke="#4a646f" fill="none"/><path d="M90 65V49m0-12V26m0-9V9" stroke="#75d9f2"/><path d="m69 42 4-15 5-7h24l5 7 4 15v12H69Z" fill="#172731" stroke="#9db7c2"/><path d="m76 28 4-5h20l4 5Z" fill="#608492"/><path d="M73 43h10m14 0h10" stroke="#b9ed50" stroke-width="2"/></svg></div>
-<div class="right"><div class="eyebrow">Time remaining</div><div class="side-value"><span id="days">0</span> <small>days</small></div><p class="hint">Until 10 August 2030</p><div class="rail"><i id="remaining"></i></div><p class="hint mt-10">Final odometer limit · 50,994 mi</p></div></div>
-<div class="instrument-bottom"><span>START <b>10,994 mi</b></span><span>DAILY PACE <b id="daily">27.38 mi</b></span><span>FINISH <b>50,994 mi</b></span></div></section>
-<div class="grid"><section class="card"><div class="card-title"><h2>Your actual mileage</h2><span>01 / CHECK IN</span></div><form id="readingForm"><label for="reading">Current odometer reading</label><div class="entry"><div class="field"><input id="reading" type="number" min="10994" max="9999999" step="1" required placeholder="e.g. 13500" inputmode="numeric"></div><button class="primary" type="submit">Save reading</button></div><div class="error" id="error" role="alert"></div></form><p class="hint">Saved on this browser only. Enter a new reading to update.</p><div id="status" class="status" aria-live="polite">How is your journey looking?<small>Add your odometer reading to see your position.</small></div><div class="metrics"><div><strong id="budget">—</strong><span>MILES LEFT IN AGREEMENT</span></div><div><strong id="projection">—</strong><span>PROJECTED FINAL ODOMETER</span></div></div></section>
-<section class="card"><div class="card-title"><h2>Look down the road</h2><span>02 / PLAN AHEAD</span></div><label for="planDate">Choose a date</label><input type="date" id="planDate"><div class="planner-result" aria-live="polite"><div><div class="eyebrow">Target odometer</div><strong id="planTarget">—</strong> <small>mi</small></div><span class="hint" id="planAllowance"></span></div><input id="slider" type="range" min="0" max="1461" value="0" aria-label="Days into agreement"><div class="range-labels"><span>10 AUG 2026</span><span>10 AUG 2030</span></div><p class="hint mt-17" id="planNote">A steady pace across the whole agreement.</p></section></div>
-<section class="details" aria-label="Agreement details"><div><span class="eyebrow">Agreement starts</span><strong>10 August 2026</strong></div><div><span class="eyebrow">Agreement ends</span><strong>10 August 2030</strong></div><div><span class="eyebrow">Total allowance</span><strong>40,000 miles</strong></div><div><span class="eyebrow">Starting odometer</span><strong>10,994 miles</strong></div></section></main>
-<footer><div class="footer-row"><span>Grandland-inspired. Independently built. No connection to your vehicle.</span><div><button class="text-button" id="export">Export reading</button> &nbsp; / &nbsp; <button class="text-button" id="clear">Clear saved reading</button></div></div><p class="hint mt-12">Targets spread 40,000 miles evenly over 1,461 days, including the leap day. Projections use your average since the start. Dates use Europe/London. Your agreement remains the source of truth.</p></footer>
-<script src="app.js?v=242d1e3a0d37f880" integrity="sha256-JC0eOg03+ICRb+O3OjMGtUQCT/bfmULKHsYDI0ppVfI="></script></body></html>
+<header class="top">
+  <div class="brand">GRANDLAND<small id="model">VAUXHALL</small></div>
+  <div class="top-right"><span class="today-label" id="todayLabel"></span><button id="pure" type="button" aria-pressed="false">Pure mode</button></div>
+</header>
+<main>
+<h1 class="sr-only">Grandland PCP mileage tracker</h1>
+
+<section class="cluster" aria-label="Mileage instrument display">
+  <div class="cluster-head"><span id="phase">Agreement active</span><span id="planLabel"></span></div>
+  <div class="dials">
+    <div class="band" aria-hidden="true"></div>
+
+    <div class="dial dial-left">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <circle class="g-ring" cx="120" cy="120" r="104"/>
+        <path class="g-arc g-under" id="arcUnder"/>
+        <path class="g-arc g-on" id="arcOn"/>
+        <path class="g-arc g-over" id="arcOver"/>
+        <path class="g-chord" d="M20.4 150H219.6"/>
+        <text class="g-label" x="120" y="66" text-anchor="middle">On target</text>
+        <text class="g-label" x="38" y="126">Under</text>
+        <text class="g-label" x="202" y="126" text-anchor="end">Over</text>
+        <text class="g-value" id="diffValue" x="120" y="189" text-anchor="middle">---</text>
+        <text class="g-caption" id="diffCaption" x="120" y="207" text-anchor="middle">ADD A READING</text>
+        <path class="g-needle-ring" id="needleRing" visibility="hidden"/>
+        <path class="g-needle" id="needle" visibility="hidden"/>
+      </svg>
+    </div>
+
+    <div class="hub">
+      <div class="speedo"><span class="speedo-unit" id="targetLabel">target mi</span><span class="speedo-value" id="target">---</span></div>
+      <h2 class="info-title">Current information</h2>
+    </div>
+
+    <div class="info">
+      <div class="info-cell">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 22a11 11 0 1 1 22 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 22l6-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg>
+        <div class="info-text"><div><strong id="budget">---</strong> <span>mi a day</span></div><small id="budgetNote">Steady pace for the agreement</small></div>
+      </div>
+      <div class="info-cell">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 13h22M11 4v6M21 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="info-text"><div><strong id="days">---</strong> <span>days left</span></div><small id="endNote"></small></div>
+      </div>
+    </div>
+
+    <div class="dial dial-right">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <path class="g-track" id="timeTrack"/><path class="g-low" id="timeLow"/><path class="g-ticks" id="timeTicks"/>
+        <path class="g-fill" id="timeFill" pathLength="100" visibility="hidden"/>
+        <path class="g-track" id="milesTrack"/><path class="g-low" id="milesLow"/><path class="g-ticks" id="milesTicks"/>
+        <path class="g-fill" id="milesFill" pathLength="100" visibility="hidden"/>
+        <path class="g-chord" d="M52 120H188"/>
+        <text class="g-end g-zero" x="30" y="125" text-anchor="middle">0</text>
+        <text class="g-end" x="210" y="125" text-anchor="middle">1</text>
+        <text class="g-caption" x="120" y="62" text-anchor="middle">TIME LEFT</text>
+        <text class="g-value" id="timeValue" x="120" y="98" text-anchor="middle">---</text>
+        <text class="g-value" id="milesValue" x="120" y="163" text-anchor="middle">---</text>
+        <text class="g-caption" x="120" y="184" text-anchor="middle">MILES LEFT</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="strip-left">
+      <div class="readout"><div><strong id="odo">---</strong><span> mi</span></div><small id="odoNote">No reading yet</small></div>
+      <div class="lamps">
+        <span class="lamp lamp-over" id="lampOver" hidden><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 5 29 27H3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 13v7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.6" fill="currentColor"/></svg><span>Over target</span></span>
+        <span class="lamp lamp-due" id="lampDue" hidden><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v7.5l5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reading due</span></span>
+      </div>
+    </div>
+    <div class="gear" id="gear" aria-hidden="true">P</div>
+    <div class="strip-right">
+      <svg class="icon" viewBox="0 0 40 32" aria-hidden="true" focusable="false"><path d="M3 16h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27V5m0 2h12l-3.5 4.5L36 16H24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="readout"><div><strong id="left">---</strong><span> mi</span></div><small id="leftNote">Allowance left</small></div>
+    </div>
+  </div>
+  <p class="sr-only" id="summary" aria-live="polite"></p>
+</section>
+
+<div class="panels">
+  <section class="card">
+    <div class="card-title"><h2>Log a reading</h2><span>Check in</span></div>
+    <form id="readingForm" novalidate>
+      <div class="entry">
+        <div class="field"><label for="reading">Odometer reading</label><input id="reading" type="number" min="0" max="9999999" step="1" required inputmode="numeric" autocomplete="off"></div>
+        <div class="field field-date"><label for="readingDate">Date read</label><input id="readingDate" type="date" required></div>
+        <button class="primary" type="submit">Save reading</button>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+    <div id="status" class="status" aria-live="polite"></div>
+    <div class="metrics">
+      <div><strong id="projection">---</strong><span id="projectionNote">Projected final odometer</span></div>
+      <div><strong id="pace">---</strong><span>Miles a day since the start</span></div>
+    </div>
+    <p class="hint">Readings are saved in this browser only.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><h2>Look down the road</h2><span>Plan ahead</span></div>
+    <label for="planDate">Choose a date</label>
+    <input type="date" id="planDate">
+    <div class="planner-result" aria-live="polite"><div><div class="eyebrow">Target odometer</div><strong id="planTarget">---</strong> <small>mi</small></div><span class="hint" id="planAllowance"></span></div>
+    <input id="slider" type="range" min="0" max="1461" value="0" aria-label="Days into the agreement">
+    <div class="range-labels"><span id="rangeStart"></span><span id="rangeEnd"></span></div>
+    <p class="hint" id="planNote"></p>
+  </section>
+
+  <section class="card wide">
+    <div class="card-title"><h2>Your journey</h2><span>Readings against the plan</span></div>
+    <div class="chart-bar">
+      <div class="legend" aria-hidden="true">
+        <span id="legendActual" hidden><i class="key-actual"></i>Your readings</span>
+        <span id="legendProjected" hidden><i class="key-projected"></i>Projected at your pace</span>
+        <span><i class="key-plan"></i>Plan</span>
+      </div>
+      <div class="seg" role="group" aria-label="Chart range"><button type="button" id="viewTerm" aria-pressed="true">Full term</button><button type="button" id="viewRecent" aria-pressed="false">So far</button></div>
+    </div>
+    <div class="chart-wrap"><div id="chart"></div><div class="tip" id="tip" hidden></div></div>
+  </section>
+
+  <section class="card wide">
+    <div class="card-title"><h2>Your readings</h2><span id="historyCount">0 readings</span></div>
+    <p class="hint" id="historyEmpty">Nothing logged yet. Add a reading above and it appears here.</p>
+    <div class="table-wrap"><table id="historyTable" hidden><thead><tr><th scope="col">Date</th><th scope="col" class="num">Odometer</th><th scope="col" class="num">Against target</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+    <div class="actions"><button class="text-button" id="export" type="button">Export as CSV</button><button class="text-button" id="clear" type="button">Clear all readings</button></div>
+  </section>
+</div>
+
+<section class="details" aria-label="Agreement details">
+  <div><span class="eyebrow">Agreement starts</span><strong id="detailStart"></strong></div>
+  <div><span class="eyebrow">Agreement ends</span><strong id="detailEnd"></strong></div>
+  <div><span class="eyebrow">Starting odometer</span><strong id="detailBase"></strong></div>
+  <div><span class="eyebrow">Total allowance</span><strong id="detailAllowance"></strong></div>
+  <div><span class="eyebrow">Final odometer limit</span><strong id="detailLimit"></strong></div>
+  <div><span class="eyebrow">Steady pace</span><strong id="detailPace"></strong></div>
+</section>
+</main>
+<footer>
+  <p id="method"></p>
+  <p>Grandland-inspired and independently built. Not affiliated with Vauxhall and not connected to your vehicle.</p>
+</footer>
+<script src="app.js?v=ce41a9556ad9f9cc" integrity="sha256-zkGpVWrZ+cwIeKkQnwvGDznQYSvuDQPwrLxRDvU4Z1U="></script>
+</body>
+</html>
